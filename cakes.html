@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakes for Sale - Special Cakes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff5e1;
+            font-family: 'Lato', sans-serif;
+            color: #3a2a1a;
+        }
+
+        header {
+            background-color: #7b3f00;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #fff5e1;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background-color: #5c2d00;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 12px;
+        }
+
+        nav a {
+            color: #ffd9a0;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff5e1;
+        }
+
+        .section {
+            padding: 50px 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #7b3f00;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f5c27a;
+            padding-bottom: 10px;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(123, 63, 0, 0.1);
+            padding: 20px;
+            width: calc(33% - 20px);
+            min-width: 240px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card a img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #7b3f00;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .allergy {
+            background: #fff3cd;
+            border-left: 4px solid #f5a623;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            color: #5c3d00;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .allergy strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* Cakes table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th {
+            background-color: #7b3f00;
+            color: #fff5e1;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f5c27a;
+            font-size: 0.95rem;
+            vertical-align: top;
+            line-height: 1.7;
+        }
+
+        table tr:nth-child(even) td {
+            background-color: #fff5e1;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .form-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 35px 40px;
+            box-shadow: 0 4px 15px rgba(123, 63, 0, 0.1);
+        }
+
+        .form-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: #7b3f00;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #5c2d00;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #f5c27a;
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            background: #fffdf7;
+            color: #3a2a1a;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #7b3f00;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: #7b3f00;
+            color: #fff5e1;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background-color: #5c2d00;
+        }
+
+        footer {
+            background-color: #7b3f00;
+            color: #ffd9a0;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+c
+
+<body>
+
+    <!-- Roya Rahimi - Student Number: 900033751 -->
+
+    <header>
+        <img src="images/logo.png" alt="Special Cakes for All Occasions Logo" style="height: 80px; border-radius: 8px;">
+        <h1>🎂 Special Cakes for All Occasions</h1>
+        <img src="images/cakepic.jpg" alt="Special Cakes for All Occasions Logo">
+
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="cakes.html">Cakes for Sale</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <main>
+        <div class="section">
+            <h2>Our Cakes for Sale</h2>
+            <div class="products-grid">
+
+                <div class="product-card">
+                    <a href="images/large/brownie640.jpg">
+                        <img src="images/small/brownie300.jpg" </a>
+                    </a>
+                    <h3>Brownies</h3>
+                    <div class="allergy">
+                        <p>Fudgy chocolate brownies for everyday treats or parties.</p>
+                        <strong>⚠️ Allergy Information:</strong>
+                        Contains dairy, nuts and eggs.
+                    </div>
+                </div>
+
+
+                <div class="product-card">
+                    <a href="images/large/cakeIcing900.jpg">
+                        <img src="images/small/cakeIcing300.jpg" </a>
+                    </a>
+                    <h3>Flavoured Cakes</h3>
+                    <div class="allergy">
+                        <p>Delicate french macarons in rainbow of colours</p>
+                        <strong>⚠️ Allergy Information:</strong>
+                        Contains gluten, dairy, nuts and eggs. Strawberry cakes contain strawberries.
+                    </div>
+                </div>
+
+
+                <div class="product-card">
+                    <a href="images/large/cheeseCake640.jpg">
+                        <img src="images/small/cheeseCake300.jpg" alt="Cheesecakes">
+                    </a>
+                    <h3>Cheesecakes</h3>
+                    <div class="allergy">
+                        <p>Rich and creamy cheesecakes ,perfect for dessert tables. </p>
+                        <strong>⚠️ Allergy Information:</strong>
+                        Contains gluten and dairy.
+                    </div>
+                </div>
+
+
+                <div class="product-card">
+                    <a href="images/large/cupcake640.jpg">
+                        <img src="images/small/cupcake300.jpg" alt="Cupcakes">
+                    </a>
+                    <h3>Cupcakes</h3>
+                    <div class="allergy">
+                        <p>individual cakes in range of flavours and designs</p>
+                        <strong>⚠️ Allergy Information:</strong>
+                        Contains gluten, dairy, nuts and eggs.
+                    </div>
+                </div>
+
+
+                <div class="product-card">
+                    <a href="images/large/specialOccasion900.jpg">
+                        <img src="images/small/specialOccasion300.jpg">
+                    </a>
+                    <h3>Special
+                        Occasion Cakes</h3>
+                    <div class="allergy">
+                        <p>custom desings to make youyr special moments even more delicious</p>
+                        <strong>⚠️ Allergy Information:</strong>
+                        Contains gluten, dairy, nuts and eggs.
+                    </div>
+                </div>
+
+
+                <div class="product-card">
+                    <a href="images/large/macaron640.jpg">
+                        <img src="images/small/macaron300.jpg" </a>
+                    </a>
+                    <h3>Macarons</h3>
+                    <div class="allergy">
+                        <p> Delicate frtench macarons in rainbow of colours</p>
+                        <strong>⚠️ Allergy Information:</strong>
+                        Contains gluten, dairy, nuts and eggs.
+                        .
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <section>
+            <h2 id="prices-heading">Prices</h2>
+            <table>
+                <tr>
+                    <th>Cake Size</th>
+                    <th>Suitable for</th>
+                    <th>Price</th>
+                </tr>
+                <tr>
+                    <td>Small</td>
+                    <td>8–10 people</td>
+                    <td>$50.00</td>
+                </tr>
+                <tr>
+                    <td>Medium</td>
+                    <td>10–12 people</td>
+                    <td>$60.00</td>
+                </tr>
+                <tr>
+                    <td>Large</td>
+                    <td>16–20 people</td>
+                    <td>$100.00</td>
+                </tr>
+            </table>
+            <table>
+                <caption>
+                    table1 - prices of cakes for sale
+                </caption>
+                <thead>
+                    <tr>
+                        <th scrop="col">cake size</th>
+                        <th scrop="col">suitable for</th>
+                        <th scrop="col">price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>small</td>
+                        <td>8-10 people</td>
+                        <td>$50.00</td>
+                    </tr>
+                    <tr>
+
+                        , <td>medium</td>
+                        <td>10-12 people</td>
+                        <td>$60.00</td>
+                    </tr>
+                    <tr>
+
+                        <td>large</td>
+                        <td>12-20people</td>
+                        <td>$100.00</td>
+
+                    </tr>
+                    </thbody>
+        </section>
+
+        <section>
+            <h2 id="ordee-heading">how to order</h2>
+            <p>
+                if you're interested in ordering one of our delicious cakes, please contact us via phone or email, or
+                visit
+                our store to place your order in person. We look forward to helping you make your special occasion let
+                us
+                know!
+            </p>
+
+            <p>
+                if you're interested in ordering one of our delicious cakes, please contact us via phone or email,
+                or
+                visit our store to place your order in person. We look forward to helping you make your special
+                occasion
+                let us know!
+            </p>
+            <form action="mailto:specialcakes@email.com" method="post" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="04XX XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label for="type-of-cakes">Type of cakes</label>
+                    <input type="text" id="type-of-cakes" name="type-of-cakes">
+                </div>
+                <div class="form-group">
+                    <label for="order-date">Order Date</label>
+                    <input type="date" id="order-date" name="order-date">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject">
+                        <option value="order">Place an Order</option>
+                        <option value="enquiry">General Enquiry</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="other">Other</option>
+                    </select>
+                    </p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Special Cakes for All Occasions. by Roya Rahimi</p>
+    </footer>
+</body>
+
+</html>
